@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>Expense Tracker</title>
+
+</head>
+
+<body>
+
+<header>
+  <h1>Expense Tracker</h1>
+</header>
+
+<main>
+
+  <!-- Balance -->
+  <section class="balance">
+    <h2>Current Balance</h2>
+    <p id="balance">0</p>
+  </section>
+
+  <!-- Form -->
+  <form id="expenseForm">
+    <input type="number" id="amount" placeholder="Amount" required>
+    <input type="text" id="description" placeholder="Description" required>
+    <select id="type">
+      <option value="income">Income</option>
+      <option value="expense">Expense</option>
+    </select>
+    <button type="submit">Add Transaction</button>
+  </form>
+
+  <!-- Filters -->
+  <div class="filters">
+    <button data-filter="all">All</button>
+    <button data-filter="income">Income</button>
+    <button data-filter="expense">Expense</button>
+  </div>
+
+  <!-- List -->
+  <ul id="list"></ul>
+  <p id="empty" class="empty">No transactions yet</p>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>

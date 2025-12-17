@@ -1,0 +1,202 @@
+:root {
+  --bg: #0f172a;
+  --card: #111827;
+  --income: #22c55e;
+  --expense: #ef4444;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  background: linear-gradient(180deg, var(--bg), #020617);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+header {
+  padding: 16px;
+  text-align: center;
+  background: rgba(255,255,255,0.04);
+}
+
+main {
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+/* Balance */
+.balance {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.balance h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+.balance p {
+  margin: 8px 0 0;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+/* Form */
+form {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 12px;
+  display: grid;
+  gap: 12px;
+}
+
+input, select, button {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: 1rem;
+}
+
+button {
+  cursor: pointer;
+  background: #3b82f6;
+  color: white;
+  font-weight: 600;
+}
+
+button:hover { opacity: 0.9; }
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.filters button {
+  flex: 1;
+  background: #1f2933;
+}
+
+/* List */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+.transaction {
+  background: var(--card);
+  padding: 12px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  border-left: 5px solid;
+}
+
+.transaction.income { border-color: var(--income); }
+.transaction.expense { border-color: var(--expense); }
+
+.transaction span {
+  display: block;
+}
+
+.delete {
+  background: none;
+  border: none;
+  color: var(--expense);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 20px;
+}
+/*  GLOBAL ANIMATIONS  */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+/*  PAGE LOAD  */
+main {
+  animation: fadeUp 0.8s ease both;
+}
+
+/*  BALANCE ANIMATION  */
+.balance p {
+  transition: transform 0.3s ease;
+}
+
+.balance p.bump {
+  animation: pop 0.3s ease;
+}
+
+/*  FORM  */
+input:focus, select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.3);
+}
+
+/*  BUTTON EFFECTS  */
+button {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/*  FILTER ACTIVE  */
+.filters button.active {
+  background: #3b82f6;
+}
+
+/*  TRANSACTIONS  */
+.transaction {
+  animation: fadeUp 0.35s ease both;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.transaction:hover {
+  transform: scale(1.02);
+}
+
+/*  DELETE ANIMATION  */
+.transaction.removing {
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+
+@media (max-width: 500px) {
+  .filters { flex-direction: column; }
+}
